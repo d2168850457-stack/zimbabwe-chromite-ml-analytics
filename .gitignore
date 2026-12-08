@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+.DS_Store
+INTERVIEW_GUIDE_CN.md

@@ -1,0 +1,8 @@
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+matplotlib>=3.9
+scikit-learn>=1.6
+rasterio>=1.4
+pystac-client>=0.8
+planetary-computer>=1.0

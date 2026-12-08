@@ -1,0 +1,149 @@
+{
+  "module1_sentinel2_kmeans": {
+    "bbox_wgs84": [
+      29.995,
+      -19.735,
+      30.06,
+      -19.67
+    ],
+    "window_area_ha": 5087.4,
+    "scenes": {
+      "baseline": {
+        "scene_id": "S2B_MSIL2A_20180820T074609_R135_T35KRU_20201011T043435",
+        "date": "2018-08-20",
+        "cloud_cover": "0.0299"
+      },
+      "recent": {
+        "scene_id": "S2A_MSIL2A_20250820T075021_R135_T35KRU_20250820T112017",
+        "date": "2025-08-20",
+        "cloud_cover": "0.0001"
+      }
+    },
+    "kmeans_centroids": {
+      "Dense / Woodland Vegetation": {
+        "NDVI": 0.576,
+        "NDWI": -0.591,
+        "BSI": 0.034,
+        "B04": 0.061,
+        "B08": 0.226,
+        "B11": 0.223
+      },
+      "Fresh Mine Disturbance: Open Pits, Dumps & Tailings": {
+        "NDVI": 0.144,
+        "NDWI": -0.359,
+        "BSI": 0.261,
+        "B04": 0.212,
+        "B08": 0.28,
+        "B11": 0.418
+      },
+      "Sparse Cover, Bare Soil & Weathered Ultramafic Rock": {
+        "NDVI": 0.245,
+        "NDWI": -0.414,
+        "BSI": 0.253,
+        "B04": 0.113,
+        "B08": 0.186,
+        "B11": 0.291
+      },
+      "Grassland / Savanna Scrub": {
+        "NDVI": 0.429,
+        "NDWI": -0.521,
+        "BSI": 0.166,
+        "B04": 0.078,
+        "B08": 0.194,
+        "B11": 0.255
+      }
+    },
+    "class_area_ha": {
+      "baseline": {
+        "Dense / Woodland Vegetation": 1193.4,
+        "Grassland / Savanna Scrub": 2731.4,
+        "Sparse Cover, Bare Soil & Weathered Ultramafic Rock": 1126.4,
+        "Fresh Mine Disturbance: Open Pits, Dumps & Tailings": 36.1,
+        "Open Water / Settling Ponds (NDWI > 0)": 0.89
+      },
+      "recent": {
+        "Dense / Woodland Vegetation": 1474.7,
+        "Grassland / Savanna Scrub": 2110.2,
+        "Sparse Cover, Bare Soil & Weathered Ultramafic Rock": 1215.1,
+        "Fresh Mine Disturbance: Open Pits, Dumps & Tailings": 287.3,
+        "Open Water / Settling Ponds (NDWI > 0)": 2.74
+      }
+    },
+    "mine_disturbance_ha": {
+      "baseline": 36.1,
+      "recent": 287.3,
+      "net_change_ha": 251.2,
+      "net_change_pct": 695.8,
+      "newly_disturbed_ha": 267.7
+    },
+    "ndvi": {
+      "mean_baseline": 0.4216,
+      "mean_recent": 0.4104,
+      "mean_delta_whole_window": -0.0112,
+      "mean_delta_newly_disturbed": -0.3009
+    }
+  },
+  "module2_ml_montecarlo": {
+    "dataset": "domain-calibrated parametric benchmark (n=300 simulated shift batches); no company records",
+    "models": {
+      "mass_yield_pct": {
+        "LinearRegression": {
+          "cv_r2_mean": 0.9872,
+          "cv_r2_sd": 0.0023,
+          "test_r2": 0.9904,
+          "test_rmse": 1.4122
+        },
+        "RandomForest": {
+          "cv_r2_mean": 0.973,
+          "cv_r2_sd": 0.0017,
+          "test_r2": 0.9803,
+          "test_rmse": 2.0214
+        }
+      },
+      "recovery_pct": {
+        "LinearRegression": {
+          "cv_r2_mean": 0.9042,
+          "cv_r2_sd": 0.0175,
+          "test_r2": 0.9089,
+          "test_rmse": 2.6398
+        },
+        "RandomForest": {
+          "cv_r2_mean": 0.91,
+          "cv_r2_sd": 0.0091,
+          "test_r2": 0.9257,
+          "test_rmse": 2.3844
+        }
+      }
+    },
+    "rf_feature_importance_mass_yield": {
+      "rom_cr2o3_pct": 0.9614,
+      "fines_slime_pct": 0.0164,
+      "ball_mill_feed_tph": 0.0042,
+      "target_conc_grade_pct": 0.0179
+    },
+    "monte_carlo": {
+      "trials": 5000,
+      "parcel_t_rom": 10000,
+      "tribute_fee_usd_per_t": 28.0,
+      "mean_margin_usd_per_t_rom": 25.38,
+      "mean_parcel_profit_usd": 253807.0,
+      "median_parcel_profit_usd": 243532.0,
+      "p5_parcel_profit_usd": -46781.0,
+      "prob_loss": 0.0818
+    },
+    "breakeven_cr2o3_pct_by_fee_rf": {
+      "15": 23.1,
+      "20": 24.1,
+      "25": 24.9,
+      "30": 26.8,
+      "35": 27.2,
+      "40": 27.4,
+      "45": 30.9
+    },
+    "breakeven_cr2o3_pct_at_28_usd_per_t": {
+      "RandomForest": 26.6,
+      "LinearRegression": 25.5,
+      "parametric_equation": 25.4
+    }
+  }
+}
